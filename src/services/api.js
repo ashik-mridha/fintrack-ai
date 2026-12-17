@@ -41,8 +41,8 @@ export const transactionApi = {
 };
 
 export const aiApi = {
-  summary: () => api.get('/ai/summary'),
-  categorize: (text) => api.post('/ai/categorize', { text }),
+  summary: (lang = 'bn') => api.get('/ai/summary', { params: { lang } }),
+  categorize: (text, lang = 'bn') => api.post('/ai/categorize', { text, lang }),
 };
 
 export const budgetApi = {
