@@ -34,7 +34,11 @@ export default function Login() {
       push(t('welcome'));
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || t('loginFailed'));
+      const msg =
+        err.response?.data?.message ||
+        (err.request ? 'Cannot reach server. Please try again.' : err.message) ||
+        t('loginFailed');
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -60,8 +64,8 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-slate-950 py-10">
       <div className="absolute -top-24 -left-16 h-72 w-72 rounded-full bg-emerald-500/40 blur-3xl animate-pulse" />
       <div className="absolute -bottom-24 -right-10 h-80 w-80 rounded-full bg-teal-400/30 blur-3xl" />
-      <div className="absolute top-10 right-10 z-20">
-        <LanguageSwitcher />
+      <div className="absolute top-5 right-5 z-20">
+        <LanguageSwitcher floating />
       </div>
 
       <div className="w-full max-w-sm relative z-10">

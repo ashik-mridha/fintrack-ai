@@ -26,7 +26,11 @@ export default function Register() {
       push(t('accountCreated'));
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || t('registerFailed'));
+      const msg =
+        err.response?.data?.message ||
+        (err.request ? 'Cannot reach server. Please try again.' : err.message) ||
+        t('registerFailed');
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -36,8 +40,8 @@ export default function Register() {
     <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-slate-950 py-10">
       <div className="absolute top-10 right-0 h-72 w-72 rounded-full bg-cyan-400/30 blur-3xl animate-pulse" />
       <div className="absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-emerald-500/30 blur-3xl" />
-      <div className="absolute top-10 right-10 z-20">
-        <LanguageSwitcher />
+      <div className="absolute top-5 right-5 z-20">
+        <LanguageSwitcher floating />
       </div>
 
       <motion.form
