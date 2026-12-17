@@ -68,6 +68,7 @@ export default function Login() {
         <LanguageSwitcher floating />
       </div>
 
+
       <div className="w-full max-w-sm relative z-10">
         <motion.form
           initial={{ opacity: 0, y: 24 }}
